@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "WebFetch(domain:www.ftc-pro.com)",
+      "Bash(curl -s -L -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36\" https://www.ftc-pro.com/ -o /tmp/ftc.html)",
+      "Read(//tmp/**)",
+      "Bash(grep -oE '\\(\"\\(Anton|Epilogue\\)\"[^\"]{0,80}\\)' /tmp/ftc.html)",
+      "Bash(grep -oE '\\\\{[^{}]{0,100}\\(Anton|Epilogue\\)[^{}]{0,200}\\\\}' /tmp/ftc.html)",
+      "Bash(grep -oE '\\(headingFont|bodyFont|font-family|primaryFont|secondaryFont\\)[^,}]{0,200}' /tmp/ftc.html)"
+    ]
+  }
+}
